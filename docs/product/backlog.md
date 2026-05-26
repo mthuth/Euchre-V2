@@ -6,15 +6,15 @@
 - Status: Draft
 - Owner: Product Owner
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Backlog
 
 | ID | Type | Title | Priority | Effort | Status | Business Value | User / Stakeholder | Dependencies |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| EPIC-001 | Epic | Solo/Local Playable Euchre MVP | P1 | 48 pts | Development | Establish the core playable local product before real online multiplayer. | Solo players, Product Owner, testers | None currently identified |
-| EPIC-002 | Epic | Solo AI Player Quality | P1 | 52 pts | Development | Makes solo/local AI play more enjoyable with a tunable rules-based AI engine, one standard difficulty level, lightweight composite simulation benchmarks, a bidding-first scenario catalog, high-detail rule-referenced explanations, and free-text player feedback. | Solo players, Product Owner, testers | Dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline; simulation benchmark harness |
-| EPIC-003 | Epic | Player Records and Ranking | P1 | TBD | Backlog | Gives account-holding players a private-by-default way to return and improve using approved record stats, email-based identity, and cloud-persisted, all-time Elo-based human rankings. | Competitive players | Email account model, cloud persistence, privacy settings |
+| EPIC-001 | Epic | Solo/Local Playable Euchre MVP | P1 | 48 pts | Stage Testing | Establish the core playable local product before real online multiplayer. | Solo players, Product Owner, testers | None currently identified |
+| EPIC-002 | Epic | Solo AI Player Quality | P1 | 52 pts | Exit Amigos | Makes solo/local AI play more enjoyable with a tunable rules-based AI engine, one standard difficulty level, lightweight composite simulation benchmarks, a bidding-first scenario catalog, high-detail rule-referenced explanations, and free-text player feedback. | Solo players, Product Owner, testers | Dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline; simulation benchmark harness |
+| EPIC-003 | Epic | Player Records and Ranking | P1 | TBD | UX & Tech Design | Gives account-holding players a private-by-default way to return and improve using approved record stats, email-based identity, and cloud-persisted, all-time Elo-based human rankings. | Competitive players | Email account model, cloud persistence, privacy settings |
 | EPIC-004 | Epic | House Rule Configuration | P1 | TBD | Backlog | Supports familiar local variants. | Casual players | PO-confirmed house-rule list |
 | EPIC-005 | Epic | Multiplayer Table Experience | P1 | TBD | Backlog | Enables online play with friends or groups. | Multiplayer groups | Real-time architecture, table model |
 | EPIC-006 | Epic | AI Personalities | P3 | TBD | Backlog | Add configurable AI personalities or themed play styles after core solo AI quality is established. | Solo players, casual players | EPIC-002 |
@@ -25,16 +25,16 @@
 | STORY-001 | User Story | Start Local Game With AI Seats | P1 | Included in EPIC-001 | Backlog | Lets the first MVP be played and tested locally. | Solo players, Product Owner, testers | EPIC-001 |
 | STORY-002 | User Story | Configure House Rules Before Game | P2 | Future | Future / EPIC-004 | Lets players match familiar play styles after the standard-rules MVP. | Casual players | EPIC-004 |
 | STORY-003 | User Story | Play Legal Euchre Hand | P1 | Included in EPIC-001 | Backlog | Provides the core game loop. | All players | Rules engine |
-| STORY-004 | User Story | View Player Record | P2 | Future | Future / EPIC-003 | Shows wins, losses, games played, streaks, points for/against, euchres, loners, and partner history over time after MVP. | Competitive players | Account model, cloud persistence |
-| STORY-005 | User Story | View Ranking | P3 | Future | Future / EPIC-003 | Supports competitive comparison after MVP. | Competitive players | Elo formula details |
+| STORY-004 | User Story | View Player Record | P2 | TBD | UX & Tech Design / EPIC-003 | Shows wins, losses, games played, streaks, points for/against, euchres, loners, and partner history over time after MVP. | Competitive players | Account model, cloud persistence |
+| STORY-005 | User Story | View Ranking | P3 | TBD | UX & Tech Design / EPIC-003 | Supports competitive comparison after MVP. | Competitive players | Elo formula details |
 | STORY-006 | User Story | Create and Join Online Table | P1 | Future | Backlog | Enables future online multiplayer sessions through invite links and lobby browsing. | Full and small groups | EPIC-005, table/session design |
 | STORY-007 | User Story | Handle Player Disconnect | P2 | Future | Backlog | Protects game continuity. | Multiplayer groups | Disconnect policy |
 | STORY-008 | User Story | Access Euchre Help When Needed | P3 | Future | Future / EPIC-007 | Lets newer players get rule and action guidance without slowing experienced players. | New Euchre players, casual players | EPIC-007 |
-| STORY-009 | User Story | Tune Solo AI Heuristic Decisions | P1 | Included in EPIC-002 | Development | Makes solo/local AI decisions more credible while preserving legal gameplay. | Solo players, Product Owner, testers | EPIC-002, EPIC-001 game rules engine |
-| STORY-010 | User Story | Run AI Simulation Benchmark | P1 | Included in EPIC-002 | Development | Gives Product Owner and QA repeatable evidence that AI improved. | Product Owner, QA, Technical Lead | EPIC-002, simulation benchmark harness |
-| STORY-011 | User Story | Build Initial AI Scenario Catalog | P1 | Included in EPIC-002 | Development | Covers important bidding and trump-selection decisions with targeted tests. | Product Owner, QA, Technical Lead | EPIC-002, game-state fixture support |
-| STORY-012 | User Story | Explain AI Decisions | P1 | Included in EPIC-002 | Development | Lets players and reviewers understand why AI decisions happened. | Solo players, testers | EPIC-002, AI decision result data |
-| STORY-013 | User Story | Capture AI Decision Feedback | P2 | Included in EPIC-002 | Development | Lets players flag AI decisions for later review and tuning. | Solo players, Product Owner, testers | EPIC-002, AI decision detail view |
+| STORY-009 | User Story | Tune Solo AI Heuristic Decisions | P1 | Included in EPIC-002 | Exit Amigos | Makes solo/local AI decisions more credible while preserving legal gameplay. | Solo players, Product Owner, testers | EPIC-002, EPIC-001 game rules engine |
+| STORY-010 | User Story | Run AI Simulation Benchmark | P1 | Included in EPIC-002 | Exit Amigos | Gives Product Owner and QA repeatable evidence that AI improved. | Product Owner, QA, Technical Lead | EPIC-002, simulation benchmark harness |
+| STORY-011 | User Story | Build Initial AI Scenario Catalog | P1 | Included in EPIC-002 | Exit Amigos | Covers important bidding and trump-selection decisions with targeted tests. | Product Owner, QA, Technical Lead | EPIC-002, game-state fixture support |
+| STORY-012 | User Story | Explain AI Decisions | P1 | Included in EPIC-002 | Exit Amigos | Lets players and reviewers understand why AI decisions happened. | Solo players, testers | EPIC-002, AI decision result data |
+| STORY-013 | User Story | Capture AI Decision Feedback | P2 | Included in EPIC-002 | Exit Amigos | Lets players flag AI decisions for later review and tuning. | Solo players, Product Owner, testers | EPIC-002, AI decision detail view |
 
 ## Initial Story Drafts
 
@@ -93,10 +93,20 @@ Acceptance criteria:
 
 - Completed games update player wins and losses.
 - Future player records are account-backed, cloud-persisted, and persist beyond a single browser session for EPIC-003.
-- EPIC-003 accounts use email sign-up, no duplicate email addresses, nickname display names, email or magic-link account recovery, and soft deletion.
+- EPIC-003 accounts use email sign-up with passwordless magic-link sign-in, no duplicate email addresses, nickname display names, magic-link account recovery, and soft deletion.
+- Soft-deleted accounts are removed from leaderboards immediately.
+- Soft-deleted accounts are anonymized in historical game displays.
+- Soft-deleted accounts continue to contribute retained stats for opponents and partners.
+- Soft-deleted accounts can be recovered during a 90-day recovery window.
+- Soft-deleted accounts are hard-deleted 6 months after soft deletion.
+- EPIC-003 nicknames must be unique, 6 to 20 characters, use normal keyboard characters, pass profanity filtering, and can be updated after account creation.
+- A player's email must be verified before their games can count toward ranked records or Elo.
+- Ranked games require all 4 seats to be authenticated human accounts before they can update ranked records or Elo.
 - The record view shows wins, losses, games played, streaks, points for, points against, euchres, loners, and partner history.
 - The game history view includes completed AI-assisted games.
 - AI-assisted games in game history are clearly marked as unranked or no Elo impact.
+- EPIC-003 account game history is retained forever.
+- Support/admin tooling for inspecting game history for disputes or defects is deferred to a future epic.
 - Incomplete, abandoned, and disconnected games are recorded as no-contest outcomes in game history and do not impact wins, losses, games played, streaks, points for/against, euchres, loners, partner history, or Elo.
 - Record fields are aggregated from completed eligible ranked games.
 - Streak shows the current consecutive win or loss run and excludes incomplete, abandoned, disconnected, or no-contest games.
@@ -106,6 +116,9 @@ Acceptance criteria:
 - Partner history groups completed eligible ranked games by authenticated teammate account and includes games played, wins, losses, win rate, and points for/against with that partner.
 - Player records are private by default.
 - Players can configure record privacy or visibility as Private or Public when EPIC-003 is implemented.
+- EPIC-003 records are reachable from the player's profile page, the leaderboard page where visibility allows, and match-complete screen links.
+- Public player profiles show Elo, approved record fields, and game history.
+- Public player profiles do not show partner history.
 - The record or history view distinguishes completed games from no-contest games.
 
 ### STORY-005: View Ranking
@@ -124,9 +137,19 @@ Acceptance criteria:
 - Games with AI seats do not update human Elo rankings.
 - Games with AI seats still appear in game history with no Elo impact.
 - Ranked records and Elo rankings require an account.
-- EPIC-003 accounts use email sign-up, no duplicate email addresses, nickname display names, email or magic-link account recovery, and soft deletion.
+- EPIC-003 accounts use email sign-up with passwordless magic-link sign-in, no duplicate email addresses, nickname display names, magic-link account recovery, and soft deletion.
+- Soft-deleted accounts are removed from leaderboards immediately, can be recovered during a 90-day recovery window, and are hard-deleted 6 months after soft deletion.
+- EPIC-003 nicknames must be unique, 6 to 20 characters, use normal keyboard characters, pass profanity filtering, and can be updated after account creation.
+- A player's email must be verified before their games can count toward ranked records or Elo.
+- Ranked games require all 4 seats to be authenticated human accounts before they can update ranked records or Elo.
 - Ranking and record visibility are private by default and configurable by the player as Private or Public.
 - Players with Private visibility are hidden entirely from leaderboards.
+- Leaderboards support full pagination rather than only a top-N view.
+- Players tied on Elo are ordered by who has held the tied Elo score longer; the older current-Elo timestamp appears first.
+- Private accounts do not receive or display a leaderboard rank, including to the account owner.
+- Public player profiles show Elo, approved record fields, and game history.
+- EPIC-003 records and rankings are reachable from the player's profile page, the leaderboard page, and match-complete screen links.
+- EPIC-003 has no repeated-partner, repeated-opponent, resignation, suspicious Elo farming, or other abuse/fairness limits at this time.
 
 ### STORY-006: Create and Join Online Table
 
@@ -255,14 +278,47 @@ Acceptance criteria:
 | ID | Question |
 | --- | --- |
 | BQ-001 | Should the first release support only private tables or also public matchmaking? |
-| BQ-002 | Should AI-filled games count toward ranking the same way as all-human games? Resolved 2026-05-25: no, AI-assisted games do not update human Elo rankings. |
+| BQ-002 | Should AI-filled games count toward ranking the same way as all-human games? Resolved 2026-05-25: no, ranked games require all 4 seats to be authenticated human accounts; AI-assisted games do not update human Elo rankings. |
 | BQ-003 | Which rules are must-have for MVP and which belong in later releases? Resolved 2026-05-25: no house rules are mandatory for MVP. |
 | BQ-004 | Should guests be allowed to play unranked games? Resolved 2026-05-25: yes, no account required for MVP; EPIC-003 ranked records require an account. |
+| BQ-005 | Should leaderboard display be top-N only or full pagination, and can Private players see their own rank? Resolved 2026-05-25 and updated 2026-05-26: full pagination; Private accounts do not receive or display rank; equal Elo ties are ordered by the older current-Elo timestamp first. |
+| BQ-006 | What content appears on a Public player profile? Resolved 2026-05-25: Elo, approved record fields, and game history are visible; partner history is not public. |
+| BQ-007 | What happens when an account is soft deleted? Resolved 2026-05-26: remove from leaderboards immediately, anonymize historical games, retain opponent/partner stats, allow recovery during a 90-day recovery window, and hard-delete 6 months after soft deletion. |
+| BQ-008 | How long is EPIC-003 game history retained? Resolved 2026-05-26: retain all account game history forever. |
+| BQ-009 | Should EPIC-003 include abuse or fairness limits for repeated games, resignations, or suspicious Elo farming? Resolved 2026-05-26: none at this time. |
+| BQ-010 | Where should EPIC-003 records and rankings live in the app UX? Resolved 2026-05-26: profile page, leaderboard page, and match-complete screen links. |
+| BQ-011 | Should EPIC-003 define legal retention, user data export, or compliance behavior? Resolved 2026-05-26: defer legal retention, user data export, and compliance behavior to a future epic. |
+| BQ-012 | Should EPIC-003 define support/admin access to game history for disputes or defects? Resolved 2026-05-26: defer support/admin game-history inspection tooling and access policy to a future epic. |
+| BQ-013 | What EPIC-003 persistence and audit model should be used? Resolved 2026-05-26: use a lightweight audit-first relational model with product tables and append-only event logs for game, audit, and ranking calculation evidence. |
 
 ## Change Log
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.2.59 | 2026-05-26 | Product Owner decision | Moved EPIC-003 and record/ranking stories to UX & Tech Design. |
+| 0.2.58 | 2026-05-26 | Product Owner decision | Corrected EPIC-002 from invalid Complete status to lifecycle-valid Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 0.2.57 | 2026-05-26 | Product Owner decision | Accepted lightweight audit-first relational persistence model with event logging for EPIC-003. |
+| 0.2.56 | 2026-05-26 | Product Owner decision | Deferred support/admin game-history inspection tooling and access policy to a future epic. |
+| 0.2.55 | 2026-05-26 | Product Owner decision | Deferred legal retention, user data export, and compliance behavior to a future epic. |
+| 0.2.54 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 hard-delete timing is 6 months after soft deletion. |
+| 0.2.53 | 2026-05-26 | Product Owner decision | Accepted EPIC-001 in Exit Amigos and moved it to Stage Testing. |
+| 0.2.52 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 soft-delete recovery window is 90 days. |
+| 0.2.51 | 2026-05-26 | QA / Test Engineer | Marked EPIC-002 QA complete after passing test, build, benchmark, and E2E evidence. |
+| 0.2.50 | 2026-05-26 | Technical Lead decision | Marked EPIC-002 and child stories complete after accepting implementation evidence, benchmark results, automated tests, and smoke verification. |
+| 0.2.49 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 leaderboard tie-breaking: equal Elo ties sort by older current-Elo timestamp first. |
+| 0.2.48 | 2026-05-26 | Product Owner decision | Moved EPIC-001 to Exit Amigos after the full 62-case QA matrix passed with no defects. |
+| 0.2.47 | 2026-05-26 | Developer | Updated EPIC-002 child story tracking after AI quality implementation and benchmark evidence were completed locally. |
+| 0.2.46 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 records and rankings are reachable from profile, leaderboard, and match-complete screen links. |
+| 0.2.45 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 has no abuse or fairness limits for repeated games, resignations, or suspicious Elo farming at this time. |
+| 0.2.44 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 account game history is retained forever. |
+| 0.2.43 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 soft deletion behavior for leaderboards, historical games, retained stats, and recovery window. |
+| 0.2.42 | 2026-05-25 | Developer | Moved EPIC-002 from Ready for PI to Development and started AI quality implementation. |
+| 0.2.41 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 Public profiles show Elo, record fields, and game history, but not partner history. |
+| 0.2.40 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 leaderboards use full pagination and Private accounts do not get rank. |
+| 0.2.39 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 ranked games require all 4 seats to be authenticated human accounts. |
+| 0.2.38 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 nickname rules: unique, 6-20 normal keyboard characters, profanity-filtered, and updateable. |
+| 0.2.37 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 email verification is required before ranked games count. |
+| 0.2.36 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 sign-in method is passwordless magic link. |
 | 0.2.35 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 account identity details: email sign-up, nickname display names, no duplicate emails, email or magic-link recovery, and soft deletion. |
 | 0.2.34 | 2026-05-25 | Product Owner decision | Confirmed incomplete, abandoned, and disconnected games are no-contest and do not impact stats or Elo. |
 | 0.2.33 | 2026-05-25 | Product Owner decision | Moved EPIC-002 to Ready for PI after effort estimate, dependency, architecture, technical, and QA readiness cleanup. |

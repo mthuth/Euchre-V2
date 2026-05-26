@@ -2,16 +2,16 @@
 
 ## Document Control
 
-- Version: 0.1.2
+- Version: 0.1.4
 - Status: Draft
 - Owner: QA / Test Engineer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Development
+- Epic status: Exit Amigos
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 - Requirements link: [EPIC-002 Requirements Analysis](../requirements/requirements-analysis-epic-002.md)
 - Traceability matrix link: [EPIC-002 Requirements Traceability Matrix](../requirements/traceability-matrix-epic-002.md)
@@ -181,6 +181,9 @@ None currently identified.
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.5 | 2026-05-26 | Product Owner decision | Corrected EPIC-002 from invalid Complete status to Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 0.1.4 | 2026-05-26 | QA / Test Engineer | Accepted EPIC-002 QA evidence after passing test, build, benchmark, and E2E evidence. |
+| 0.1.3 | 2026-05-26 | Technical Lead decision | Accepted EPIC-002 implementation evidence for Exit Amigos. |
 | 0.1.2 | 2026-05-25 | Product Owner decision | Updated EPIC-002 status to Ready for PI after QA readiness cleanup. |
 | 0.1.1 | 2026-05-25 | Technical Lead decision | Updated test cases after TL resolved deterministic tie-breaks, response-time target, and local feedback persistence. |
 | 0.1.0 | 2026-05-25 | QA / Test Engineer | Created EPIC-002 test cases, coverage matrix, regression candidates, end-to-end candidates, and QA follow-ups. |

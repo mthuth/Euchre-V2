@@ -2,16 +2,16 @@
 
 ## Document Control
 
-- Version: 0.1.3
-- Status: Draft
+- Version: 0.1.6
+- Status: QA execution evidence
 - Owner: QA / Test Engineer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Development
+- Epic status: Exit Amigos
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 - QA strategy link: [EPIC-002 QA Strategy](epic-002-qa-strategy.md)
 - Test cases link: [EPIC-002 Test Cases](epic-002-test-cases.md)
@@ -21,7 +21,7 @@
 
 ## Readiness Context
 
-This summary evaluated EPIC-002 readiness for `Ready for PI` from a QA planning perspective. EPIC-002 is now in `Development`; this summary does not represent QA execution evidence because implementation, benchmark harness execution, and automated test runs are in progress.
+This summary originally evaluated EPIC-002 readiness for `Ready for PI` from a QA planning perspective. EPIC-002 is now in `Exit Amigos` after development evidence, benchmark harness execution, automated test runs, smoke verification, Technical Lead review, and QA review were accepted.
 
 ## Coverage Summary
 
@@ -103,7 +103,7 @@ Conceptual QA data definitions are accepted for EPIC-002 development pickup. Exa
 | E2-QAF-001 | Resolved: equal-score heuristic tie-break behavior is deterministic for acceptance behavior. | Repeatability tests can assert exact selected action for equal scores. | Technical Lead / Architecture | Implement deterministic tie-break tests from the EPIC-002 technical plan. |
 | E2-QAF-002 | Resolved: AI computation target is 250 ms p95, separate from UI pacing. | Responsiveness can be measured as pass/fail. | UX / QA / Technical Lead | Implement compute-time measurement and QA checks. |
 | E2-QAF-003 | Resolved: feedback persistence is local-only browser storage with 100-entry retention, JSON export, and clear/reset behavior. | Storage and retention tests can be finalized. | Product Owner / Architecture / Technical Lead | Implement local storage adapter and export/clear tests. |
-| E2-QAG-004 | No implementation, benchmark runs, or executable test results exist yet. | QA cannot provide pass/fail evidence. | Engineering / QA | Create tests and record execution evidence during development and QA Testing. |
+| E2-QAG-004 | Resolved: implementation, benchmark runs, automated tests, and smoke verification evidence are available in the development summary and benchmark reports. | QA and Technical Lead have pass/fail evidence for completion review. | Engineering / QA | Continue to retain benchmark and execution artifacts for regression review. |
 
 ## Quality Risks
 
@@ -127,20 +127,23 @@ Development evidence now available for QA review:
 - Benchmark harness execution evidence, including the 5,000-game benchmark and fixed-seed regression guardrail.
 - Automated test execution evidence for AI metadata, scenario catalog coverage, benchmark report generation, feedback persistence, and retention/export/reset behavior.
 
-These items are captured in the EPIC-002 development summary and benchmark reports. Formal QA Testing and Exit Amigos still require QA review and acceptance of that evidence.
+These items are captured in the EPIC-002 development summary, benchmark reports, and [EPIC-002 QA Completion Summary](epic-002-qa-completion-summary.md). Technical Lead and QA review accepted the evidence for EPIC-002 Exit Amigos.
 
 ## QA Recommendation
 
-Recommendation: Development evidence ready for QA and Technical Lead review.
+Recommendation: EPIC-002 is ready for Product Owner acceptance review in Exit Amigos.
 
-EPIC-002 now has documented QA strategy, test cases, coverage matrix, implementation evidence, benchmark output, automated test evidence, and end-to-end smoke evidence sufficient for review pickup.
+EPIC-002 has documented QA strategy, test cases, coverage matrix, implementation evidence, benchmark output, automated test evidence, and end-to-end smoke evidence sufficient for Exit Amigos.
 
-The epic should not be treated as ready for QA Testing completion or Exit Amigos until QA and Technical Lead review accepts the implementation and pass/fail evidence.
+No QA readiness blockers remain open after Technical Lead and QA acceptance.
 
 ## Change Log
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.7 | 2026-05-26 | Product Owner decision | Corrected EPIC-002 from invalid Complete status to Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 0.1.6 | 2026-05-26 | QA / Test Engineer | Accepted EPIC-002 QA evidence after passing test, build, benchmark, and E2E evidence. |
+| 0.1.5 | 2026-05-26 | Technical Lead decision | Accepted EPIC-002 implementation evidence for Exit Amigos. |
 | 0.1.4 | 2026-05-26 | Developer | Updated readiness summary after EPIC-002 development evidence, benchmark reports, automated tests, and smoke verification were completed locally. |
 | 0.1.3 | 2026-05-25 | QA / Test Engineer | Reworded future QA evidence section and recommendation so missing implementation evidence does not read as a Ready for PI blocker. |
 | 0.1.2 | 2026-05-25 | QA / Test Engineer | Marked implementation-dependent QA data definitions as accepted for development pickup, with exact seeds and fixtures created during implementation. |

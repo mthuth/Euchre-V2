@@ -6,12 +6,12 @@
 - Status: Draft
 - Owner: QA / Test Engineer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic
 
 - Epic ID: EPIC-001
-- Epic status: Development
+- Epic status: Stage Testing
 - Epic link: [Solo/Local Playable Euchre MVP](../product/epics.md#epic-001-sololocal-playable-euchre-mvp)
 - Requirements link: [Requirements Analysis](../requirements/requirements-analysis.md)
 - Business rules link: [Business Rules Catalog](../requirements/business-rules.md)
@@ -204,6 +204,8 @@ This test case set defines EPIC-001 QA coverage for the solo/local playable Euch
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.8 | 2026-05-26 | Product Owner decision | Updated EPIC-001 status to Stage Testing after Product Owner acceptance in Exit Amigos. |
+| 0.1.7 | 2026-05-26 | Product Owner decision | Updated EPIC-001 status to Exit Amigos after the documented test matrix passed. |
 | 0.1.6 | 2026-05-25 | Developer | Moved EPIC-001 to Development and started implementation against this QA coverage set. |
 | 0.1.5 | 2026-05-25 | Product Owner decision | Updated EPIC-001 status to Ready for PI after effort estimate and Entry Amigos cleanup. |
 | 0.1.4 | 2026-05-25 | QA / Test Engineer | Marked future disconnect QA question as non-blocking for EPIC-001 Ready for PI. |

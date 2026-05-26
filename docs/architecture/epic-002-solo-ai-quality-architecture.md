@@ -2,16 +2,16 @@
 
 ## Document Control
 
-- Version: 0.1.3
+- Version: 0.1.5
 - Status: Draft
 - Owner: Solution Architect
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Development
+- Epic status: Exit Amigos
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 
 ## Architecture Summary
@@ -220,6 +220,9 @@ None currently identified.
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
+| 0.1.6 | 2026-05-26 | Product Owner decision | Corrected EPIC-002 from invalid Complete status to Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 0.1.5 | 2026-05-26 | QA / Test Engineer | Accepted EPIC-002 QA evidence after passing test, build, benchmark, and E2E evidence. |
+| 0.1.4 | 2026-05-26 | Technical Lead decision | Accepted EPIC-002 implementation evidence for Exit Amigos. |
 | 0.1.3 | 2026-05-25 | Product Owner decision | Moved EPIC-002 to Ready for PI after architecture conflicts and planning-readiness cleanup were resolved. |
 | 0.1.2 | 2026-05-25 | Technical Lead decision | Resolved EPIC-002 technical questions for feedback persistence, benchmark report format, equal-score tie-breaks, and AI response-time target. |
 | 0.1.1 | 2026-05-25 | Product Owner decision | Moved EPIC-002 to QA & Tech Details after architecture, BA, and UX handoff artifacts were linked. |

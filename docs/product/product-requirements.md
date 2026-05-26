@@ -143,20 +143,35 @@ Initial confirmed rules:
 | Security | MVP local game sessions and any local results must be protected from tampering where applicable; future player identity, records, and rankings need explicit security rules. |
 | Privacy | Future EPIC-003 player records and ranking visibility must be configurable and private by default. |
 | Accessibility | UI should be keyboard-aware, readable, responsive, and color should not be the only way to understand game state. |
-| Data integrity | MVP game outcomes must be consistent; future player records and rankings must be auditable enough to diagnose disputes or defects, with at least the most recent 100 completed games retained once audit/replay persistence exists. |
+| Data integrity | MVP game outcomes must be consistent; future EPIC-003 player records and rankings must retain enough account game history to support record/ranking auditability. Support/admin inspection tooling for disputes or defects is deferred to a future epic. |
 | Maintainability | House rules and AI behavior should be modular enough to evolve without rewriting the entire game engine. |
 
 ## 9. Constraints and Dependencies
 
 - The EPIC-001 technical stack is accepted in [ADR-001](../architecture/adrs/adr-001-technology-stack.md): TypeScript, Vite + React, npm workspaces, shared game-engine and AI packages, Vitest, React Testing Library, Playwright, local-first deployment, and no gameplay API for MVP actions or results.
 - No account or authentication approach is required for MVP; future EPIC-003 ranked records require an account and cloud persistence.
-- Future EPIC-003 accounts must support email sign-up, prevent duplicate email addresses, use player-chosen nicknames as display names, support email or magic-link account recovery, and use soft deletion for account deletion.
+- Future EPIC-003 accounts must support email sign-up with passwordless magic-link sign-in, prevent duplicate email addresses, use player-chosen nicknames as display names, support magic-link account recovery, and use soft deletion for account deletion.
+- Future EPIC-003 soft deletion must remove the account from leaderboards immediately, anonymize the account in historical game displays, retain stats already earned by opponents and partners, allow account recovery during a 90-day recovery window, and hard-delete the account 6 months after soft deletion.
+- Future EPIC-003 persistence must use a lightweight audit-first relational model with product tables for accounts, profiles, privacy settings, game history, game players, ranked results, Elo events, and player records, plus append-only game, audit, and ranking calculation event logs.
+- Future EPIC-003 privacy settings must be stored per account, default to Private, and be enforced in service/query/API boundaries before exposing leaderboard, profile, record, ranking, or game-history data.
+- Future EPIC-003 ranked-seat validation must be persisted before record or Elo updates, including ranked eligibility, all 4 seat identities when present, email-verification state, and ineligibility reason codes.
+- Future EPIC-003 nicknames must be unique, 6 to 20 characters long, use normal keyboard characters, pass profanity filtering, and be updateable by the player.
+- Future EPIC-003 ranked games must count toward ranked records and Elo only after the player's email is verified.
+- Future EPIC-003 ranked games must require all 4 seats to be authenticated human accounts before they can update ranked records or Elo.
 - Future EPIC-003 account-backed cloud records must include wins, losses, games played, streaks, points for, points against, euchres, loners, and partner history.
 - Future EPIC-003 game history must include completed AI-assisted games and mark them as unranked or no Elo impact.
+- Future EPIC-003 account game history must retain all history forever.
 - Future EPIC-003 incomplete, abandoned, and disconnected games must be marked as no-contest in game history and must not impact stats or Elo.
 - Future EPIC-003 record aggregation uses completed eligible ranked games: streak is the current consecutive win/loss run; points for/against use final match scores; euchres count hands where the player's team euchres the opposing maker; loners count successful lone hands by the player's team; partner history groups games by authenticated teammate account.
 - Future EPIC-003 record and ranking visibility must be configurable by the player as Private or Public and private by default.
 - Future EPIC-003 players with Private visibility must be hidden entirely from leaderboards.
+- Future EPIC-003 leaderboards must support full pagination rather than only top-N display.
+- Future EPIC-003 leaderboard tie-breaking must order equal Elo scores by the older current-Elo timestamp first.
+- Future EPIC-003 Private accounts must not receive or display a leaderboard rank, including to the account owner.
+- Future EPIC-003 Public player profiles must show Elo, approved record fields, and game history.
+- Future EPIC-003 Public player profiles must not show partner history.
+- Future EPIC-003 records and rankings must be reachable from the player's profile page, the leaderboard page, and match-complete screen links.
+- Future EPIC-003 must not apply repeated-partner, repeated-opponent, resignation, suspicious Elo farming, or other abuse/fairness limits at this time.
 - Ranking formula is not needed for MVP; future EPIC-003 rankings use all-time Elo with Simple Standard parameters: starting rating 1200, K-factor 32, team rating as the average of both teammates, no provisional state, and no rating floor.
 - No house rules are mandatory for the first MVP.
 - MVP architecture should not block future synchronized real-time multiplayer game state.
@@ -173,7 +188,7 @@ Initial confirmed rules:
 | ID | Assumption | Status |
 | --- | --- | --- |
 | A-001 | The first version should prioritize solo/local playable Euchre before real online multiplayer. | Confirmed 2026-05-25 |
-| A-002 | Rankings are not required for MVP; future rankings apply only to account-backed human players, use email-based accounts, use cloud-persisted all-time Elo with Simple Standard parameters, exclude AI-assisted games from Elo updates, and are private by default with Private/Public configurable visibility. Future records include wins, losses, games played, streaks, points for/against, euchres, loners, and partner history. | Confirmed for MVP / account-required cloud-persisted human-only all-time Elo ranking, email identity details, Simple Standard Elo parameters, AI-assisted exclusion, record fields, and Private/Public privacy decided 2026-05-25 |
+| A-002 | Rankings are not required for MVP; future rankings apply only to account-backed human players with verified email, require all 4 seats to be authenticated human accounts for ranked games, use email-based accounts with passwordless magic-link sign-in and validated unique nicknames, use cloud-persisted all-time Elo with Simple Standard parameters, exclude AI-assisted games from Elo updates, and are private by default with Private/Public configurable visibility. Future leaderboards use full pagination; equal Elo ties sort by older current-Elo timestamp first; Private accounts do not receive or display rank. Public profiles show Elo, approved record fields, and game history, but not partner history. Future records and rankings are reachable from profile, leaderboard, and match-complete screen links. Future soft deletion removes accounts from leaderboards immediately, anonymizes historical game displays, retains opponent/partner stats, supports recovery during a 90-day recovery window, and hard-deletes accounts 6 months after soft deletion. Future account game history is retained forever. Future EPIC-003 persistence uses a lightweight audit-first relational model with product tables and append-only game, audit, and ranking calculation event logs; privacy settings are stored per account and enforced at service/query boundaries; ranked-seat validation is persisted before record or Elo updates. Future records include wins, losses, games played, streaks, points for/against, euchres, loners, and partner history. No repeated-partner, repeated-opponent, resignation, suspicious Elo farming, or other abuse/fairness limits apply at this time. Legal retention, user data export, compliance behavior, support/admin game-history inspection tooling, and support/admin access policy are deferred to future epics. | Confirmed for MVP / account-required cloud-persisted human-only all-time Elo ranking, verified email requirement, all-4-seats authenticated-human ranked eligibility, email identity details, passwordless magic-link sign-in, nickname rules, Simple Standard Elo parameters, AI-assisted exclusion, full-pagination leaderboard, older-current-Elo tie-breaking, Private accounts no-rank behavior, Public profile content, UX entry points, soft deletion lifecycle with 90-day recovery window and 6-month hard-delete timing, forever game-history retention, lightweight audit-first relational persistence with event logging, future-epic legal/export/compliance deferral, future-epic support/admin history access deferral, no abuse/fairness limits at this time, record fields, and Private/Public privacy decided 2026-05-25 and 2026-05-26 |
 | A-003 | MVP AI should always choose legal moves, use basic trump/bidding logic, use basic partner-aware play, and have no difficulty settings. | Confirmed 2026-05-25 |
 | A-004 | No house rules are mandatory for the first MVP; future candidates may include stick the dealer, farmer's hand, going alone variations, scoring target, and dealer screw. | Confirmed 2026-05-25 |
 | A-005 | The MVP standard match length is first team to 10 points. | Confirmed 2026-05-25 |
@@ -195,6 +210,23 @@ Initial confirmed rules:
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.53 | 2026-05-26 | Product Owner decision | Moved EPIC-003 player records and ranking to UX & Tech Design. |
+| 0.1.52 | 2026-05-26 | Product Owner decision | Accepted lightweight audit-first relational persistence model with event logging for EPIC-003. |
+| 0.1.51 | 2026-05-26 | Product Owner decision | Deferred support/admin game-history inspection tooling and access policy to a future epic. |
+| 0.1.50 | 2026-05-26 | Product Owner decision | Deferred legal retention, user data export, and compliance behavior to a future epic. |
+| 0.1.49 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 hard-delete timing is 6 months after soft deletion. |
+| 0.1.48 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 soft-delete recovery window is 90 days. |
+| 0.1.47 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 leaderboard tie-breaking: equal Elo ties sort by older current-Elo timestamp first. |
+| 0.1.46 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 records and rankings are reachable from profile, leaderboard, and match-complete screen links. |
+| 0.1.45 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 has no repeated-game, resignation, or suspicious Elo farming limits at this time. |
+| 0.1.44 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 account game history is retained forever. |
+| 0.1.43 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 soft deletion behavior for leaderboards, historical games, retained stats, and recovery window. |
+| 0.1.42 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 Public profiles show Elo, record fields, and game history, but not partner history. |
+| 0.1.41 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 leaderboards use full pagination and Private accounts do not get rank. |
+| 0.1.40 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 ranked games require all 4 seats to be authenticated human accounts. |
+| 0.1.39 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 nickname rules: unique, 6-20 normal keyboard characters, profanity-filtered, and updateable. |
+| 0.1.38 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 email verification is required before ranked games count. |
+| 0.1.37 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 sign-in method is passwordless magic link. |
 | 0.1.36 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 account identity details: email sign-up, nickname display names, no duplicate emails, email or magic-link recovery, and soft deletion. |
 | 0.1.35 | 2026-05-25 | Product Owner decision | Confirmed incomplete, abandoned, and disconnected games are no-contest and do not impact EPIC-003 stats or Elo. |
 | 0.1.34 | 2026-05-25 | Product Owner decision | Confirmed AI-assisted games appear in EPIC-003 game history but do not update Elo. |

@@ -6,12 +6,12 @@
 - Status: Development evidence
 - Owner: Developer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic Link
 
 - Epic: [EPIC-001: Solo/Local Playable Euchre MVP](../product/epics.md#epic-001-sololocal-playable-euchre-mvp)
-- Epic status: Development
+- Epic status: Stage Testing
 
 ## Implementation Completed
 
@@ -34,15 +34,17 @@ Executed on 2026-05-25:
 | `npm run test:e2e` | Passed | 2 Playwright projects passed: desktop Chromium and landscape mobile WebKit. |
 | In-app browser smoke | Passed | Local table rendered at `http://127.0.0.1:5173/` with required game-state signals and no observed desktop overlap after dealer-label fix. |
 
-## Known Gaps And Follow-Up
+## Exit Amigos Notes
 
-- EPIC-001 remains in `Development` until the repository workflow has a pull request or equivalent review artifact.
-- QA Testing has not yet executed formal manual acceptance against the full QA test case set.
-- Current browser E2E uses a test-only autoplay route to prove full-match completion quickly; manual exploratory play should still be performed during QA Testing.
+- EPIC-001 moved to `Exit Amigos` after the full documented 62-case QA matrix passed with no defects.
+- QA execution evidence is recorded in [EPIC-001 Test Execution Summary](../qa/epic-001-test-execution-2026-05-25.md).
+- Current browser E2E uses a test-only autoplay route to prove full-match completion quickly; any additional manual exploratory play can be handled as Stage Testing or release-readiness follow-up if the workflow owner wants it.
 - AI behavior is intentionally MVP baseline. Richer AI quality, expanded scenario catalog, explanations, and feedback remain EPIC-002 scope.
 
 ## Change History
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.2 | 2026-05-26 | Product Owner decision | Updated EPIC-001 status to Stage Testing after Product Owner acceptance in Exit Amigos. |
+| 0.1.1 | 2026-05-26 | Product Owner decision | Updated EPIC-001 status to Exit Amigos after QA execution passed. |
 | 0.1.0 | 2026-05-25 | Developer | Documented EPIC-001 development implementation and verification evidence. |

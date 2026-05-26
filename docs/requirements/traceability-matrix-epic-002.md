@@ -2,16 +2,16 @@
 
 ## Document Control
 
-- Version: 0.1.0
+- Version: 0.1.6
 - Status: Draft
 - Owner: Business Analyst
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Development
+- Epic status: Exit Amigos
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 - Requirements link: [EPIC-002 Requirements Analysis](requirements-analysis-epic-002.md)
 - Business rules link: [Business Rules Catalog](business-rules.md)
@@ -97,6 +97,9 @@ The epic currently documents acceptance criteria as bullets. The IDs below are t
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.7 | 2026-05-26 | Product Owner decision | Corrected EPIC-002 from invalid Complete status to Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 0.1.6 | 2026-05-26 | QA / Test Engineer | Accepted EPIC-002 QA evidence after passing test, build, benchmark, and E2E evidence. |
+| 0.1.5 | 2026-05-26 | Technical Lead decision | Accepted EPIC-002 implementation evidence for Exit Amigos. |
 | 0.1.4 | 2026-05-25 | Product Owner decision | Moved EPIC-002 to Ready for PI after traceability remained complete for planning pickup. |
 | 0.1.3 | 2026-05-25 | Product Owner decision | Marked EPIC-002 as dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline. |
 | 0.1.2 | 2026-05-25 | Technical Lead decision | Resolved benchmark evidence format and equal-score tie-break traceability findings. |

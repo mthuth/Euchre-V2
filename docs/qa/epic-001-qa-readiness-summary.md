@@ -6,12 +6,12 @@
 - Status: Draft
 - Owner: QA / Test Engineer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic
 
 - Epic ID: EPIC-001
-- Epic status: Development
+- Epic status: Stage Testing
 - Epic link: [Solo/Local Playable Euchre MVP](../product/epics.md#epic-001-sololocal-playable-euchre-mvp)
 - Test strategy link: [Initial Test Strategy](initial-test-strategy.md)
 - Test cases link: [EPIC-001 Test Cases](epic-001-test-cases.md)
@@ -21,7 +21,7 @@
 
 ## Readiness Context
 
-This summary evaluated EPIC-001 readiness while the epic moved from `QA & Tech Details` through `Entry Amigos` to `Ready for PI`. EPIC-001 is now in `Development`; this summary does not represent QA execution evidence because implementation and executable test runs are still in progress.
+This summary evaluated EPIC-001 readiness while the epic moved from `QA & Tech Details` through `Entry Amigos` to `Ready for PI`. EPIC-001 is now in `Stage Testing` after Product Owner acceptance in Exit Amigos; execution evidence is recorded in [EPIC-001 Test Execution Summary](epic-001-test-execution-2026-05-25.md).
 
 ## Coverage Summary
 
@@ -98,7 +98,7 @@ Total test cases created: 62.
 
 | Gap ID | Gap | Impact | Owner | Recommended Action |
 | --- | --- | --- | --- | --- |
-| E1-QAG-004 | No implementation or executable test results exist yet. | QA cannot provide pass/fail execution evidence. | Engineering / QA | Create automated tests during development and record execution evidence before moving from QA Testing to Exit Amigos. |
+| E1-QAG-004 | Closed by EPIC-001 QA execution evidence. | No remaining Exit Amigos blocker from the original QA readiness gap list. | Engineering / QA | Refer to [EPIC-001 Test Execution Summary](epic-001-test-execution-2026-05-25.md). |
 
 ## Quality Risks
 
@@ -112,27 +112,29 @@ Total test cases created: 62.
 
 ## Defects Or Blockers
 
-No defects have been created because EPIC-001 has not entered implementation or executable QA yet.
+No defects were created from the EPIC-001 62-case QA matrix execution.
 
-Future QA evidence to collect during development and QA Testing:
+QA evidence collected for Exit Amigos:
 
 - Executable implementation evidence from the completed EPIC-001 game flow.
 - Automated test execution evidence for the rules engine, AI baseline, UI behavior, and MVP end-to-end flow.
 
-These items are not blockers to moving EPIC-001 from Entry Amigos to Ready for PI or to development pickup. They are required before claiming EPIC-001 QA Testing has passed or moving the epic to Exit Amigos.
+These items are now recorded in [EPIC-001 Test Execution Summary](epic-001-test-execution-2026-05-25.md).
 
 ## QA Recommendation
 
-Recommendation: Ready for PI from a QA planning perspective.
+Recommendation: EPIC-001 is in `Stage Testing` after Product Owner acceptance in Exit Amigos and the documented QA matrix passed with no defects.
 
 EPIC-001 has enough documented QA coverage for Ready for PI and development pickup. The test case set maps all documented acceptance criteria and includes unit, integration, scenario, negative, accessibility, responsive, regression, and end-to-end candidates.
 
-The epic should not be treated as ready for QA Testing completion or Exit Amigos until implementation exists, automated and manual tests are executed, and pass/fail evidence is recorded. The current MVP AI assumption fixtures are accepted for development pickup; EPIC-002 owns richer AI quality tuning and expanded scenario coverage.
+EPIC-001 has since completed the documented 62-case QA matrix with no defects found. The current MVP AI assumption fixtures remain accepted for EPIC-001; EPIC-002 owns richer AI quality tuning and expanded scenario coverage.
 
 ## Change Log
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.8 | 2026-05-26 | Product Owner decision | Accepted EPIC-001 in Exit Amigos and moved it to Stage Testing. |
+| 0.1.7 | 2026-05-26 | Product Owner decision | Updated EPIC-001 status to Exit Amigos after QA execution passed. |
 | 0.1.6 | 2026-05-25 | Developer | Updated EPIC-001 status to Development after developer pickup. |
 | 0.1.5 | 2026-05-25 | Product Owner decision | Updated EPIC-001 status to Ready for PI after effort estimate and Entry Amigos cleanup. |
 | 0.1.4 | 2026-05-25 | QA / Test Engineer | Reworded future QA evidence section so implementation and automated test evidence do not read as Ready for PI blockers. |

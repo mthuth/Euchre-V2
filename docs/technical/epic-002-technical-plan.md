@@ -6,12 +6,12 @@
 - Status: Draft
 - Owner: Technical Lead
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic Link
 
 - Epic: [EPIC-002: Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
-- Epic status: Development
+- Epic status: Exit Amigos
 - Priority: P1
 - Effort: 52 story points
 
@@ -204,12 +204,14 @@ None currently identified for Technical Lead handoff.
 
 ## Readiness Assessment
 
-EPIC-002 is now in Development. The highest priority implementation dependency is stable AI contracts, followed by deterministic heuristic scoring, scenario fixtures, and benchmark reporting.
+EPIC-002 is in Exit Amigos after Technical Lead review. Implementation evidence, benchmark output, automated tests, and smoke verification satisfy the technical plan with no open Technical Lead blockers.
 
 ## Change History
 
 | Date | Change |
 | --- | --- |
+| 2026-05-26 | Corrected EPIC-002 from invalid Complete status to Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 2026-05-26 | Tech Lead accepted EPIC-002 implementation evidence, benchmark results, automated tests, and smoke verification. |
 | 2026-05-25 | Developer moved EPIC-002 to Development and started AI contract, explanation, and scenario work. |
 | 2026-05-25 | Updated EPIC-002 technical readiness to Ready for PI after Product Owner decision. |
 | 2026-05-25 | Marked EPIC-002 as dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline. |

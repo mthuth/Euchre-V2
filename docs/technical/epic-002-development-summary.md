@@ -2,16 +2,16 @@
 
 ## Document Control
 
-- Version: 0.1.0
+- Version: 0.2.2
 - Status: Development evidence
 - Owner: Developer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic Link
 
 - Epic: [EPIC-002: Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
-- Epic status: Development
+- Epic status: Exit Amigos
 
 ## Implementation Completed
 
@@ -41,13 +41,17 @@ Executed on 2026-05-25:
 
 ## Current Scope Notes
 
-- This is development-complete evidence, not final QA acceptance.
+- Technical Lead review accepted this implementation evidence for EPIC-002 Exit Amigos.
+- QA review accepted passing test, build, benchmark, and E2E evidence for EPIC-002 Exit Amigos.
 - Current feedback storage is local-only by design and does not send data to a server or alter AI behavior.
-- EPIC-002 remains in `Development` until it has a pull request or equivalent review artifact and Technical Lead review is complete.
+- No Technical Lead blockers remain open for EPIC-002 Exit Amigos.
 
 ## Change History
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.2.3 | 2026-05-26 | Product Owner decision | Corrected EPIC-002 from invalid Complete status to Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 0.2.2 | 2026-05-26 | QA / Test Engineer | Accepted EPIC-002 QA evidence after passing test, build, benchmark, and E2E evidence. |
+| 0.2.1 | 2026-05-26 | Technical Lead decision | Accepted EPIC-002 implementation evidence for Exit Amigos. |
 | 0.2.0 | 2026-05-25 | Developer | Completed EPIC-002 benchmark, feedback review/export, and final verification evidence. |
 | 0.1.0 | 2026-05-25 | Developer | Documented EPIC-002 development pickup and first AI quality implementation slice. |

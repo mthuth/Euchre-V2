@@ -2,16 +2,16 @@
 
 ## Document Control
 
-- Version: 0.1.2
+- Version: 0.1.4
 - Status: Draft
 - Owner: QA / Test Engineer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Development
+- Epic status: Exit Amigos
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 - Requirements link: [EPIC-002 Requirements Analysis](../requirements/requirements-analysis-epic-002.md)
 - Traceability matrix link: [EPIC-002 Requirements Traceability Matrix](../requirements/traceability-matrix-epic-002.md)
@@ -130,12 +130,15 @@ None currently identified.
 
 ## QA Recommendation For This Stage
 
-EPIC-002 QA strategy is sufficient for Ready for PI and development pickup from a QA planning perspective. The previous testability decisions for tie-break behavior, AI response-time target, and feedback persistence are resolved in the EPIC-002 technical plan.
+EPIC-002 QA strategy is complete. QA completion evidence is recorded in [EPIC-002 QA Completion Summary](epic-002-qa-completion-summary.md).
 
 ## Change Log
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.5 | 2026-05-26 | Product Owner decision | Corrected EPIC-002 from invalid Complete status to Exit Amigos after QA and Technical Lead evidence acceptance. |
+| 0.1.4 | 2026-05-26 | QA / Test Engineer | Accepted EPIC-002 QA evidence after passing test, build, benchmark, and E2E evidence. |
+| 0.1.3 | 2026-05-26 | Technical Lead decision | Accepted EPIC-002 implementation evidence for Exit Amigos. |
 | 0.1.2 | 2026-05-25 | Product Owner decision | Updated EPIC-002 QA strategy status and recommendation to Ready for PI after planning-readiness cleanup. |
 | 0.1.1 | 2026-05-25 | Technical Lead decision | Updated QA strategy after TL resolved deterministic tie-breaks, benchmark report format, feedback persistence, and AI response-time target. |
 | 0.1.0 | 2026-05-25 | QA / Test Engineer | Created EPIC-002 QA strategy, benchmark evidence format, scenario catalog, quality gates, and testability risks. |

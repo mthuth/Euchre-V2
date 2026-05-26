@@ -6,7 +6,7 @@
 - Status: Draft
 - Owner: UX / UI Designer
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Experience Goal
 
@@ -52,7 +52,8 @@ Future EPIC-005 should support both invite links and lobby browsing.
 | Table Setup | Seat the local player and start a standard-rules game with AI. |
 | Game Table | Main play surface with cards, trick, score, and prompts. |
 | Match Complete | Show winner, final score, and unranked MVP game outcome. |
-| Player Record | Future EPIC-003: show historical performance and rank. |
+| Player Profile / Record | EPIC-003 UX & Tech Design: show historical performance, approved record fields, game history, privacy controls, and ranking context where allowed. |
+| Leaderboard | EPIC-003 UX & Tech Design: show paginated Public player rankings and provide entry into visible Public player profiles. |
 | Loading / Reconnect | Communicate connection and recovery state. |
 | Error / Invalid Action | Explain blocked actions or recoverable issues. |
 
@@ -79,6 +80,8 @@ The game table should make these items immediately visible:
 - Future EPIC-002 should provide non-intrusive AI decision explanations through progressive disclosure, such as a quiet "why?" affordance or recent-action detail view.
 - Future EPIC-002 feedback controls should live inside the decision detail view so feedback is available without crowding or interrupting the game table.
 - Detailed EPIC-002 UX handoff is tracked in [EPIC-002 AI Quality UX Brief](epic-002-ai-quality-ux-brief.md).
+- EPIC-003 records and rankings should have all approved entry points: player profile/record page, leaderboard page, and contextual match-complete screen links.
+- EPIC-003 match-complete links should respect account, ranked eligibility, privacy, and soft-delete rules before linking to records, rankings, profiles, or game history.
 - Important changes should be visible through motion, highlighting, or concise status messages.
 - The MVP layout should prioritize desktop and landscape mobile play without hiding essential context.
 - New-player help should be available when needed in a future help epic, without crowding the core MVP game table.
@@ -109,6 +112,7 @@ The game table should make these items immediately visible:
 | UXQ-004 | AI decisions should use a natural pause so players can follow what happened, with timing that can be tuned over time. | Product Owner decision |
 | UXQ-005 | AI explanations and feedback should use non-intrusive progressive disclosure: show a quiet decision-detail affordance near the relevant AI action or recent-action area, and place feedback controls inside that detail view. | Product Owner decision |
 | UXQ-006 | Join Game is not part of the EPIC-001 MVP primary UX path; it belongs to future EPIC-005 multiplayer scope. | Product Owner decision |
+| UXQ-007 | Future EPIC-003 records and rankings should be reachable from the profile page, leaderboard page, and match-complete screen links. | Product Owner decision |
 
 ## Open UX Questions
 
@@ -118,6 +122,8 @@ None currently identified.
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.18 | 2026-05-26 | Product Owner decision | Moved EPIC-003 records and rankings to UX & Tech Design. |
+| 0.1.17 | 2026-05-26 | Product Owner decision | Confirmed EPIC-003 records and rankings UX entry points: profile, leaderboard, and match-complete screen links. |
 | 0.1.16 | 2026-05-25 | Codex UX work | Linked detailed EPIC-002 AI quality UX brief. |
 | 0.1.15 | 2026-05-25 | Product Owner decision | Resolved AI explanation and feedback controls as non-intrusive progressive disclosure. |
 | 0.1.14 | 2026-05-25 | Product Owner decision | Moved Join Game out of the MVP primary UX path and into future multiplayer scope. |
