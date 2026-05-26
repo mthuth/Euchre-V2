@@ -11,7 +11,7 @@
 ## Epic Link
 
 - Epic: [EPIC-001: Solo/Local Playable Euchre MVP](../product/epics.md#epic-001-sololocal-playable-euchre-mvp)
-- Epic status: Development
+- Epic status: QA Testing
 - Priority: P1
 - Effort: 48 story points
 
@@ -162,6 +162,7 @@ EPIC-001 is technically ready for engineering task estimation. The highest prior
 
 | Date | Change |
 | --- | --- |
+| 2026-05-25 | Tech Lead accepted PR #1 and moved EPIC-001 to QA Testing. |
 | 2026-05-25 | Developer picked up EPIC-001, moved it to Development, and started the implementation scaffold. |
 | 2026-05-25 | Estimated EPIC-001 engineering task breakdown at 48 story points and updated epic status to Ready for PI. |
 | 2026-05-25 | Updated EPIC-001 status to Entry Amigos. |

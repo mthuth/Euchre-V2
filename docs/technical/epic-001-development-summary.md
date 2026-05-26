@@ -2,8 +2,8 @@
 
 ## Document Control
 
-- Version: 0.1.0
-- Status: Development evidence
+- Version: 0.1.1
+- Status: QA handoff evidence
 - Owner: Developer
 - Created: 2026-05-25
 - Last updated: 2026-05-25
@@ -11,7 +11,7 @@
 ## Epic Link
 
 - Epic: [EPIC-001: Solo/Local Playable Euchre MVP](../product/epics.md#epic-001-sololocal-playable-euchre-mvp)
-- Epic status: Development
+- Epic status: QA Testing
 
 ## Implementation Completed
 
@@ -36,7 +36,7 @@ Executed on 2026-05-25:
 
 ## Known Gaps And Follow-Up
 
-- EPIC-001 remains in `Development` until the repository workflow has a pull request or equivalent review artifact.
+- PR #1 has been accepted by Tech Lead review and EPIC-001 is ready for QA Testing.
 - QA Testing has not yet executed formal manual acceptance against the full QA test case set.
 - Current browser E2E uses a test-only autoplay route to prove full-match completion quickly; manual exploratory play should still be performed during QA Testing.
 - AI behavior is intentionally MVP baseline. Richer AI quality, expanded scenario catalog, explanations, and feedback remain EPIC-002 scope.
@@ -45,4 +45,5 @@ Executed on 2026-05-25:
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.1 | 2026-05-25 | Technical Lead decision | Accepted PR #1 and moved EPIC-001 to QA Testing. |
 | 0.1.0 | 2026-05-25 | Developer | Documented EPIC-001 development implementation and verification evidence. |

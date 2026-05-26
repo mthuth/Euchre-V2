@@ -12,7 +12,7 @@
 
 | Epic ID | Title | Priority | Status | Summary |
 | --- | --- | --- | --- | --- |
-| EPIC-001 | Solo/Local Playable Euchre MVP | P1 | Development | Create the first playable local Euchre experience with 1 human player, AI-filled seats, standard rules, and unranked results. |
+| EPIC-001 | Solo/Local Playable Euchre MVP | P1 | QA Testing | Create the first playable local Euchre experience with 1 human player, AI-filled seats, standard rules, and unranked results. |
 | EPIC-002 | Solo AI Player Quality | P1 | Ready for PI | Improve AI behavior for solo/local play after the first playable MVP baseline exists. |
 | EPIC-003 | Player Records and Ranking | P1 | Backlog | Persist email-account-backed private-by-default player records with approved stats, no-contest exclusions, and configurable-visibility all-time Elo rankings. |
 | EPIC-004 | House Rule Configuration | P1 | Backlog | Allow players to configure common Euchre house rules before a game starts. |
@@ -22,7 +22,7 @@
 
 ## EPIC-001: Solo/Local Playable Euchre MVP
 
-- Status: Development
+- Status: QA Testing
 - Product Owner: Product Owner
 - Created: 2026-05-25
 - Last updated: 2026-05-25
@@ -139,6 +139,7 @@ Estimate notes:
 
 | Date | Change |
 | --- | --- |
+| 2026-05-25 | Tech Lead accepted PR #1 and moved EPIC-001 from Development to QA Testing. |
 | 2026-05-25 | Developer moved EPIC-001 from Ready for PI to Development and began workspace scaffolding. |
 | 2026-05-25 | Estimated EPIC-001 at 48 story points and moved it from Entry Amigos to Ready for PI. |
 | 2026-05-25 | Moved EPIC-001 from QA & Tech Details to Entry Amigos. |

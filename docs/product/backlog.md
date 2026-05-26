@@ -12,7 +12,7 @@
 
 | ID | Type | Title | Priority | Effort | Status | Business Value | User / Stakeholder | Dependencies |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| EPIC-001 | Epic | Solo/Local Playable Euchre MVP | P1 | 48 pts | Development | Establish the core playable local product before real online multiplayer. | Solo players, Product Owner, testers | None currently identified |
+| EPIC-001 | Epic | Solo/Local Playable Euchre MVP | P1 | 48 pts | QA Testing | Establish the core playable local product before real online multiplayer. | Solo players, Product Owner, testers | None currently identified |
 | EPIC-002 | Epic | Solo AI Player Quality | P1 | 52 pts | Ready for PI | Makes solo/local AI play more enjoyable with a tunable rules-based AI engine, one standard difficulty level, lightweight composite simulation benchmarks, a bidding-first scenario catalog, high-detail rule-referenced explanations, and free-text player feedback. | Solo players, Product Owner, testers | Dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline; simulation benchmark harness |
 | EPIC-003 | Epic | Player Records and Ranking | P1 | TBD | Backlog | Gives account-holding players a private-by-default way to return and improve using approved record stats, email-based identity, and cloud-persisted, all-time Elo-based human rankings. | Competitive players | Email account model, cloud persistence, privacy settings |
 | EPIC-004 | Epic | House Rule Configuration | P1 | TBD | Backlog | Supports familiar local variants. | Casual players | PO-confirmed house-rule list |
@@ -263,6 +263,7 @@ Acceptance criteria:
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.2.36 | 2026-05-25 | Technical Lead decision | Accepted PR #1 and moved EPIC-001 from Development to QA Testing. |
 | 0.2.35 | 2026-05-25 | Product Owner decision | Confirmed EPIC-003 account identity details: email sign-up, nickname display names, no duplicate emails, email or magic-link recovery, and soft deletion. |
 | 0.2.34 | 2026-05-25 | Product Owner decision | Confirmed incomplete, abandoned, and disconnected games are no-contest and do not impact stats or Elo. |
 | 0.2.33 | 2026-05-25 | Product Owner decision | Moved EPIC-002 to Ready for PI after effort estimate, dependency, architecture, technical, and QA readiness cleanup. |
