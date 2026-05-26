@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { chooseMvpAiAction } from "@euchre/ai";
+import { chooseMvpAiAction, type AiDecisionResult } from "@euchre/ai";
+import { clearAiFeedback, exportAiFeedback, saveAiFeedback } from "./aiFeedback";
 import {
   applyAction,
   buildDeck,
@@ -15,6 +16,10 @@ import {
 export function App() {
   const autoplay = useMemo(() => new URLSearchParams(window.location.search).get("autoplay") === "1", []);
   const [match, setMatch] = useState<MatchState | null>(() => (autoplay ? createInitialMatch() : null));
+  const [lastAiDecision, setLastAiDecision] = useState<AiDecisionResult | null>(null);
+  const [feedbackText, setFeedbackText] = useState("");
+  const [feedbackStatus, setFeedbackStatus] = useState("");
+  const [feedbackExport, setFeedbackExport] = useState("");
   const deck = useMemo(() => buildDeck(), []);
   const activeSeat = match?.seats[match.hand.activeSeatIndex];
   const humanLegalActions = useMemo(
@@ -34,17 +39,24 @@ export function App() {
     }
 
     const timerId = window.setTimeout(() => {
-      const action = autoplay
-        ? chooseAutoplayAction(aiLegalActions)
-        : chooseMvpAiAction({
-            seatIndex: activeSeat.seatIndex,
-            legalActions: aiLegalActions,
-            hand: match.hand.hands[activeSeat.seatIndex],
-            upCard: match.hand.upCard,
-            trump: match.hand.trump,
-            currentTrick: match.hand.currentTrick
-          }).action;
-      setMatch((currentMatch) => (currentMatch ? applyAction(currentMatch, action) : currentMatch));
+      if (autoplay) {
+        setMatch((currentMatch) =>
+          currentMatch ? applyAction(currentMatch, chooseAutoplayAction(aiLegalActions)) : currentMatch
+        );
+        return;
+      }
+
+      const decision = chooseMvpAiAction({
+        seatIndex: activeSeat.seatIndex,
+        legalActions: aiLegalActions,
+        hand: match.hand.hands[activeSeat.seatIndex],
+        upCard: match.hand.upCard,
+        trump: match.hand.trump,
+        currentTrick: match.hand.currentTrick
+      });
+      setLastAiDecision(decision);
+      setFeedbackStatus("");
+      setMatch((currentMatch) => (currentMatch ? applyAction(currentMatch, decision.action) : currentMatch));
     }, autoplay ? 20 : 650);
 
     return () => window.clearTimeout(timerId);
@@ -192,6 +204,71 @@ export function App() {
           ))}
         </div>
       </section>
+
+      {lastAiDecision ? (
+        <section className="decision-panel" aria-label="Latest AI decision">
+          <details>
+            <summary>Latest AI Decision</summary>
+            <dl>
+              <div>
+                <dt>AI Version</dt>
+                <dd>{lastAiDecision.configId}</dd>
+              </div>
+              <div>
+                <dt>Reason</dt>
+                <dd>{lastAiDecision.explanation.displayText}</dd>
+              </div>
+              <div>
+                <dt>Rules</dt>
+                <dd>{lastAiDecision.explanation.ruleReferences.join(", ")}</dd>
+              </div>
+              <div>
+                <dt>Heuristics</dt>
+                <dd>{lastAiDecision.explanation.heuristicReferences.join(", ")}</dd>
+              </div>
+            </dl>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                saveAiFeedback(lastAiDecision, feedbackText);
+                setFeedbackText("");
+                setFeedbackStatus("Feedback saved locally for review.");
+                setFeedbackExport("");
+              }}
+            >
+              <label htmlFor="ai-feedback">Feedback</label>
+              <textarea
+                id="ai-feedback"
+                minLength={3}
+                required
+                value={feedbackText}
+                onChange={(event) => setFeedbackText(event.target.value)}
+                placeholder="What looked good or questionable about this AI decision?"
+              />
+              <button type="submit">Save Feedback</button>
+              {feedbackStatus ? <p>{feedbackStatus}</p> : null}
+            </form>
+            <div className="feedback-tools">
+              <button type="button" onClick={() => setFeedbackExport(exportAiFeedback())}>
+                Export Feedback
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  clearAiFeedback();
+                  setFeedbackStatus("Local feedback cleared.");
+                  setFeedbackExport("");
+                }}
+              >
+                Clear Feedback
+              </button>
+            </div>
+            {feedbackExport ? (
+              <textarea aria-label="Feedback export" readOnly value={feedbackExport} />
+            ) : null}
+          </details>
+        </section>
+      ) : null}
 
       <section className="status-strip" aria-label="Recent message">
         <p>{match.recentMessage}</p>

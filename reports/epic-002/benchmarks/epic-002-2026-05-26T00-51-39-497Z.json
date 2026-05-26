@@ -1,0 +1,350 @@
+{
+  "runId": "epic-002-2026-05-26T00-51-39-497Z",
+  "generatedAt": "2026-05-26T00:51:39.530Z",
+  "status": "passed",
+  "config": {
+    "runId": "epic-002-2026-05-26T00-51-39-497Z",
+    "aiVersion": "epic-002-standard-v0",
+    "baselineVersion": "epic-001-mvp-baseline",
+    "gameCount": 5000,
+    "seedStart": 2002,
+    "scenarioCatalogVersion": "initial-bidding-v1",
+    "thresholds": {
+      "minWinRate": 0.55,
+      "fixedSeedRegressionRequired": true
+    }
+  },
+  "metrics": {
+    "aiWins": 5000,
+    "baselineWins": 0,
+    "ties": 0,
+    "aiVsBaselineWinRate": 1,
+    "averagePointsPerHand": 2.16668,
+    "biddingScenarioPassRate": 1,
+    "fixedSeedRegressionPassed": true,
+    "p95DecisionMs": 0
+  },
+  "scenarioResults": [
+    {
+      "id": "strong-right-bower-hand",
+      "passed": true,
+      "expectedActionType": "order-up",
+      "actualActionType": "order-up",
+      "decision": {
+        "decisionId": "scenario-strong-right-bower-hand",
+        "configId": "epic-002-standard-v0",
+        "action": {
+          "type": "order-up",
+          "seatIndex": 1,
+          "trump": "hearts"
+        },
+        "reason": "The hand met the trump-interest threshold.",
+        "explanation": {
+          "primaryReason": "The hand met the trump-interest threshold.",
+          "ruleReferences": [
+            "BR-012",
+            "BR-013",
+            "SR-005",
+            "SR-006"
+          ],
+          "heuristicReferences": [
+            "HEUR-BID-001"
+          ],
+          "materialFacts": [
+            "Selected hearts from the legal trump actions supplied by the game engine."
+          ],
+          "displayText": "Selected hearts because bowers, trump cards, and aces made it the strongest legal option."
+        },
+        "scoreSummary": [
+          {
+            "actionKey": "pass:1",
+            "actionType": "pass",
+            "score": 0,
+            "reasons": [
+              "BR-012: pass is legal when supplied by the game engine"
+            ]
+          },
+          {
+            "actionKey": "order-up:1:hearts",
+            "actionType": "order-up",
+            "score": 9.5,
+            "reasons": [
+              "HEUR-BID-001: trump-interest score 9.5 for hearts"
+            ]
+          }
+        ],
+        "tieBreak": "deterministic-action-priority-then-card-strength",
+        "elapsedMs": 0
+      }
+    },
+    {
+      "id": "weak-off-suit-hand",
+      "passed": true,
+      "expectedActionType": "pass",
+      "actualActionType": "pass",
+      "decision": {
+        "decisionId": "scenario-weak-off-suit-hand",
+        "configId": "epic-002-standard-v0",
+        "action": {
+          "type": "pass",
+          "seatIndex": 1
+        },
+        "reason": "The hand did not meet the trump-interest threshold.",
+        "explanation": {
+          "primaryReason": "The hand did not meet the trump-interest threshold.",
+          "ruleReferences": [
+            "BR-012",
+            "BR-013"
+          ],
+          "heuristicReferences": [
+            "HEUR-BID-001"
+          ],
+          "materialFacts": [
+            "AI can only pass when pass is supplied as a legal action."
+          ],
+          "displayText": "Passed because the hand did not have enough trump strength for this bidding round."
+        },
+        "scoreSummary": [
+          {
+            "actionKey": "pass:1",
+            "actionType": "pass",
+            "score": 0,
+            "reasons": [
+              "BR-012: pass is legal when supplied by the game engine"
+            ]
+          },
+          {
+            "actionKey": "order-up:1:hearts",
+            "actionType": "order-up",
+            "score": 0,
+            "reasons": [
+              "HEUR-BID-001: trump-interest score 0 for hearts"
+            ]
+          }
+        ],
+        "tieBreak": "deterministic-action-priority-then-card-strength",
+        "elapsedMs": 0
+      }
+    },
+    {
+      "id": "dealer-pickup-discard",
+      "passed": true,
+      "expectedActionType": "discard",
+      "actualActionType": "discard",
+      "decision": {
+        "decisionId": "scenario-dealer-pickup-discard",
+        "configId": "epic-002-standard-v0",
+        "action": {
+          "type": "discard",
+          "seatIndex": 3,
+          "card": {
+            "suit": "clubs",
+            "rank": "9"
+          }
+        },
+        "reason": "The selected card had the lowest value under the chosen trump.",
+        "explanation": {
+          "primaryReason": "The selected card had the lowest value under the chosen trump.",
+          "ruleReferences": [
+            "BR-012",
+            "SR-005"
+          ],
+          "heuristicReferences": [
+            "HEUR-DISCARD-001",
+            "HEUR-CARD-001"
+          ],
+          "materialFacts": [
+            "Dealer discard actions are supplied by the game engine after order-up."
+          ],
+          "displayText": "Discarded the lowest-value legal card after picking up the up-card."
+        },
+        "scoreSummary": [
+          {
+            "actionKey": "discard:3:9-clubs",
+            "actionType": "discard",
+            "score": 1,
+            "reasons": [
+              "HEUR-CARD-001: card strength 1 under hearts trump"
+            ]
+          },
+          {
+            "actionKey": "discard:3:A-hearts",
+            "actionType": "discard",
+            "score": 105,
+            "reasons": [
+              "HEUR-CARD-001: card strength 105 under hearts trump"
+            ]
+          }
+        ],
+        "tieBreak": "deterministic-action-priority-then-card-strength",
+        "elapsedMs": 0
+      }
+    },
+    {
+      "id": "second-round-call",
+      "passed": true,
+      "expectedActionType": "call-trump",
+      "actualActionType": "call-trump",
+      "decision": {
+        "decisionId": "scenario-second-round-call",
+        "configId": "epic-002-standard-v0",
+        "action": {
+          "type": "call-trump",
+          "seatIndex": 2,
+          "trump": "spades"
+        },
+        "reason": "The hand met the trump-interest threshold.",
+        "explanation": {
+          "primaryReason": "The hand met the trump-interest threshold.",
+          "ruleReferences": [
+            "BR-012",
+            "BR-013",
+            "SR-005",
+            "SR-006"
+          ],
+          "heuristicReferences": [
+            "HEUR-BID-001"
+          ],
+          "materialFacts": [
+            "Selected spades from the legal trump actions supplied by the game engine."
+          ],
+          "displayText": "Selected spades because bowers, trump cards, and aces made it the strongest legal option."
+        },
+        "scoreSummary": [
+          {
+            "actionKey": "pass:2",
+            "actionType": "pass",
+            "score": 0,
+            "reasons": [
+              "BR-012: pass is legal when supplied by the game engine"
+            ]
+          },
+          {
+            "actionKey": "call-trump:2:clubs",
+            "actionType": "call-trump",
+            "score": 7.5,
+            "reasons": [
+              "HEUR-BID-001: trump-interest score 7.5 for clubs"
+            ]
+          },
+          {
+            "actionKey": "call-trump:2:spades",
+            "actionType": "call-trump",
+            "score": 9.5,
+            "reasons": [
+              "HEUR-BID-001: trump-interest score 9.5 for spades"
+            ]
+          }
+        ],
+        "tieBreak": "deterministic-action-priority-then-card-strength",
+        "elapsedMs": 0
+      }
+    },
+    {
+      "id": "partner-ordered-up",
+      "passed": true,
+      "expectedActionType": "go-alone",
+      "actualActionType": "go-alone",
+      "decision": {
+        "decisionId": "scenario-partner-ordered-up",
+        "configId": "epic-002-standard-v0",
+        "action": {
+          "type": "go-alone",
+          "seatIndex": 0,
+          "alone": false
+        },
+        "reason": "The hand did not meet the loner threshold.",
+        "explanation": {
+          "primaryReason": "The hand did not meet the loner threshold.",
+          "ruleReferences": [
+            "BR-012",
+            "SR-016",
+            "SR-017"
+          ],
+          "heuristicReferences": [
+            "HEUR-LONER-001"
+          ],
+          "materialFacts": [
+            "Going alone is only considered after trump is made."
+          ],
+          "displayText": "Chose to keep partner because the hand was not strong enough for a loner attempt."
+        },
+        "scoreSummary": [
+          {
+            "actionKey": "go-alone:0:false",
+            "actionType": "go-alone",
+            "score": 0,
+            "reasons": [
+              "HEUR-LONER-002: partner option considered"
+            ]
+          },
+          {
+            "actionKey": "go-alone:0:true",
+            "actionType": "go-alone",
+            "score": 1,
+            "reasons": [
+              "HEUR-LONER-001: lone option considered"
+            ]
+          }
+        ],
+        "tieBreak": "deterministic-action-priority-then-card-strength",
+        "elapsedMs": 0
+      }
+    },
+    {
+      "id": "loner-consideration",
+      "passed": true,
+      "expectedActionType": "go-alone",
+      "actualActionType": "go-alone",
+      "decision": {
+        "decisionId": "scenario-loner-consideration",
+        "configId": "epic-002-standard-v0",
+        "action": {
+          "type": "go-alone",
+          "seatIndex": 0,
+          "alone": true
+        },
+        "reason": "The hand met the loner threshold.",
+        "explanation": {
+          "primaryReason": "The hand met the loner threshold.",
+          "ruleReferences": [
+            "BR-012",
+            "SR-016",
+            "SR-017"
+          ],
+          "heuristicReferences": [
+            "HEUR-LONER-001"
+          ],
+          "materialFacts": [
+            "Going alone is only considered after trump is made."
+          ],
+          "displayText": "Chose to go alone because the trump-strength score was very high."
+        },
+        "scoreSummary": [
+          {
+            "actionKey": "go-alone:0:false",
+            "actionType": "go-alone",
+            "score": 0,
+            "reasons": [
+              "HEUR-LONER-002: partner option considered"
+            ]
+          },
+          {
+            "actionKey": "go-alone:0:true",
+            "actionType": "go-alone",
+            "score": 1,
+            "reasons": [
+              "HEUR-LONER-001: lone option considered"
+            ]
+          }
+        ],
+        "tieBreak": "deterministic-action-priority-then-card-strength",
+        "elapsedMs": 0
+      }
+    }
+  ],
+  "notes": [
+    "This is the EPIC-002 lightweight composite benchmark: deterministic decision-game simulation, initial scenario catalog, and fixed-seed guardrail.",
+    "The benchmark compares EPIC-002 standard AI against the EPIC-001 MVP baseline action priority without changing game-engine legality."
+  ]
+}

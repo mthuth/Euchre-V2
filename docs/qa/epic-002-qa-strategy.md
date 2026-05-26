@@ -11,7 +11,7 @@
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Ready for PI
+- Epic status: Development
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 - Requirements link: [EPIC-002 Requirements Analysis](../requirements/requirements-analysis-epic-002.md)
 - Traceability matrix link: [EPIC-002 Requirements Traceability Matrix](../requirements/traceability-matrix-epic-002.md)

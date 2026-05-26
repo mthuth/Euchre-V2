@@ -38,3 +38,4 @@ The SDLC will evolve over time and can be republished as base project rules, sta
 - [EPIC-001 Technical Implementation Plan](docs/technical/epic-001-technical-plan.md)
 - [EPIC-001 Development Summary](docs/technical/epic-001-development-summary.md)
 - [EPIC-002 Technical Implementation Plan](docs/technical/epic-002-technical-plan.md)
+- [EPIC-002 Development Summary](docs/technical/epic-002-development-summary.md)

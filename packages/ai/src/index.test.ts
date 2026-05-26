@@ -20,6 +20,9 @@ describe("MVP AI boundary", () => {
     });
 
     expect(legalActions).toContain(decision.action);
+    expect(decision.configId).toBe("epic-002-standard-v0");
+    expect(decision.explanation.ruleReferences.length).toBeGreaterThan(0);
+    expect(decision.scoreSummary.length).toBe(2);
   });
 
   it("orders up a strong trump hand", () => {

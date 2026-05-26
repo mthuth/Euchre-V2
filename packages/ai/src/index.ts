@@ -10,21 +10,48 @@ import {
   type TrickPlay
 } from "@euchre/game-engine";
 
+export const EPIC_002_AI_CONFIG_ID = "epic-002-standard-v0";
+
 export interface AiDecisionRequest {
   readonly seatIndex: number;
   readonly legalActions: readonly LegalAction[];
+  readonly decisionId?: string;
+  readonly configId?: string;
   readonly hand?: readonly Card[];
   readonly upCard?: Card;
   readonly trump?: Suit;
   readonly currentTrick?: readonly TrickPlay[];
 }
 
+export interface AiScoreSummary {
+  readonly actionKey: string;
+  readonly actionType: LegalAction["type"];
+  readonly score: number;
+  readonly reasons: readonly string[];
+}
+
+export interface AiExplanation {
+  readonly primaryReason: string;
+  readonly ruleReferences: readonly string[];
+  readonly heuristicReferences: readonly string[];
+  readonly materialFacts: readonly string[];
+  readonly displayText: string;
+}
+
 export interface AiDecisionResult {
+  readonly decisionId: string;
+  readonly configId: string;
   readonly action: LegalAction;
   readonly reason: string;
+  readonly explanation: AiExplanation;
+  readonly scoreSummary: readonly AiScoreSummary[];
+  readonly tieBreak: string;
+  readonly elapsedMs: number;
 }
 
 export function chooseMvpAiAction(request: AiDecisionRequest): AiDecisionResult {
+  const startedAt = Date.now();
+  const configId = request.configId ?? EPIC_002_AI_CONFIG_ID;
   const preferredAction =
     chooseBiddingAction(request) ??
     chooseDiscardAction(request) ??
@@ -37,9 +64,57 @@ export function chooseMvpAiAction(request: AiDecisionRequest): AiDecisionResult 
   }
 
   return {
+    decisionId: request.decisionId ?? createDecisionId(request.seatIndex),
+    configId,
     action: preferredAction,
-    reason: explainDecision(preferredAction)
+    reason: explainDecision(preferredAction).primaryReason,
+    explanation: explainDecision(preferredAction),
+    scoreSummary: scoreLegalActions(request),
+    tieBreak: "deterministic-action-priority-then-card-strength",
+    elapsedMs: Date.now() - startedAt
   };
+}
+
+export function scoreLegalActions(request: AiDecisionRequest): AiScoreSummary[] {
+  const trump = request.trump ?? request.upCard?.suit ?? "clubs";
+
+  return request.legalActions.map((action) => {
+    if (action.type === "pass") {
+      return {
+        actionKey: actionIdentity(action),
+        actionType: action.type,
+        score: 0,
+        reasons: ["BR-012: pass is legal when supplied by the game engine"]
+      };
+    }
+
+    if (action.type === "order-up" || action.type === "call-trump") {
+      const score = scoreTrumpInterest(request.hand ?? [], action.trump);
+
+      return {
+        actionKey: actionIdentity(action),
+        actionType: action.type,
+        score,
+        reasons: [`HEUR-BID-001: trump-interest score ${score} for ${action.trump}`]
+      };
+    }
+
+    if (action.type === "discard" || action.type === "play-card") {
+      return {
+        actionKey: actionIdentity(action),
+        actionType: action.type,
+        score: cardStrength(action.card, trump),
+        reasons: [`HEUR-CARD-001: card strength ${cardStrength(action.card, trump)} under ${trump} trump`]
+      };
+    }
+
+    return {
+      actionKey: actionIdentity(action),
+      actionType: action.type,
+      score: action.alone ? 1 : 0,
+      reasons: [action.alone ? "HEUR-LONER-001: lone option considered" : "HEUR-LONER-002: partner option considered"]
+    };
+  });
 }
 
 function chooseBiddingAction(request: AiDecisionRequest): LegalAction | undefined {
@@ -175,20 +250,70 @@ function scoreTrumpInterest(hand: readonly Card[], trump: Suit): number {
   }, 0);
 }
 
-function explainDecision(action: LegalAction): string {
+function explainDecision(action: LegalAction): AiExplanation {
   switch (action.type) {
     case "pass":
-      return "MVP AI passed because the supplied hand did not meet the basic trump-interest threshold.";
+      return {
+        primaryReason: "The hand did not meet the trump-interest threshold.",
+        ruleReferences: ["BR-012", "BR-013"],
+        heuristicReferences: ["HEUR-BID-001"],
+        materialFacts: ["AI can only pass when pass is supplied as a legal action."],
+        displayText: "Passed because the hand did not have enough trump strength for this bidding round."
+      };
     case "order-up":
     case "call-trump":
-      return "MVP AI selected trump from the game engine legal-action set using a basic bower and trump-strength threshold.";
+      return {
+        primaryReason: "The hand met the trump-interest threshold.",
+        ruleReferences: ["BR-012", "BR-013", "SR-005", "SR-006"],
+        heuristicReferences: ["HEUR-BID-001"],
+        materialFacts: [`Selected ${action.trump} from the legal trump actions supplied by the game engine.`],
+        displayText: `Selected ${action.trump} because bowers, trump cards, and aces made it the strongest legal option.`
+      };
     case "discard":
-      return "MVP AI discarded the lowest-value legal card for the selected trump.";
+      return {
+        primaryReason: "The selected card had the lowest value under the chosen trump.",
+        ruleReferences: ["BR-012", "SR-005"],
+        heuristicReferences: ["HEUR-DISCARD-001", "HEUR-CARD-001"],
+        materialFacts: ["Dealer discard actions are supplied by the game engine after order-up."],
+        displayText: "Discarded the lowest-value legal card after picking up the up-card."
+      };
     case "go-alone":
-      return action.alone
-        ? "MVP AI chose to go alone because its trump-interest score was very strong."
-        : "MVP AI chose to play with partner because the hand did not meet the loner threshold.";
+      return {
+        primaryReason: action.alone ? "The hand met the loner threshold." : "The hand did not meet the loner threshold.",
+        ruleReferences: ["BR-012", "SR-016", "SR-017"],
+        heuristicReferences: ["HEUR-LONER-001"],
+        materialFacts: ["Going alone is only considered after trump is made."],
+        displayText: action.alone
+          ? "Chose to go alone because the trump-strength score was very high."
+          : "Chose to keep partner because the hand was not strong enough for a loner attempt."
+      };
     case "play-card":
-      return "MVP AI selected a legal card using a basic trump-strength card-play heuristic.";
+      return {
+        primaryReason: "The card best fit the current legal play heuristic.",
+        ruleReferences: ["BR-012", "BR-014", "SR-012", "SR-013"],
+        heuristicReferences: ["HEUR-CARD-001", "HEUR-PARTNER-001"],
+        materialFacts: ["Card choices are constrained to legal plays supplied by the game engine."],
+        displayText: "Played a legal card using trick context, trump strength, and partner-aware protection."
+      };
   }
+}
+
+function actionIdentity(action: LegalAction): string {
+  if ("card" in action) {
+    return `${action.type}:${action.seatIndex}:${action.card.rank}-${action.card.suit}`;
+  }
+
+  if ("trump" in action) {
+    return `${action.type}:${action.seatIndex}:${action.trump}`;
+  }
+
+  if ("alone" in action) {
+    return `${action.type}:${action.seatIndex}:${action.alone}`;
+  }
+
+  return `${action.type}:${action.seatIndex}`;
+}
+
+function createDecisionId(seatIndex: number): string {
+  return `ai-${seatIndex}-${Date.now().toString(36)}`;
 }

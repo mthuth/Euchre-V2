@@ -6,14 +6,14 @@
 - Status: Draft
 - Owner: Product Owner
 - Created: 2026-05-25
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 
 ## Epic Index
 
 | Epic ID | Title | Priority | Status | Summary |
 | --- | --- | --- | --- | --- |
 | EPIC-001 | Solo/Local Playable Euchre MVP | P1 | Development | Create the first playable local Euchre experience with 1 human player, AI-filled seats, standard rules, and unranked results. |
-| EPIC-002 | Solo AI Player Quality | P1 | Ready for PI | Improve AI behavior for solo/local play after the first playable MVP baseline exists. |
+| EPIC-002 | Solo AI Player Quality | P1 | Development | Improve AI behavior for solo/local play after the first playable MVP baseline exists. |
 | EPIC-003 | Player Records and Ranking | P1 | Backlog | Persist email-account-backed private-by-default player records with approved stats, no-contest exclusions, and configurable-visibility all-time Elo rankings. |
 | EPIC-004 | House Rule Configuration | P1 | Backlog | Allow players to configure common Euchre house rules before a game starts. |
 | EPIC-005 | Multiplayer Table Experience | P1 | Backlog | Allow online table creation through invite links and lobby browsing, synchronized play, and handling of player departures. |
@@ -160,7 +160,7 @@ Estimate notes:
 
 ## EPIC-002: Solo AI Player Quality
 
-- Status: Ready for PI
+- Status: Development
 - Product Owner: Product Owner
 - Created: 2026-05-25
 - Last updated: 2026-05-25
@@ -296,6 +296,7 @@ AI decision-making should use a transparent rules-based heuristic engine that ca
 | 2026-05-25 | Moved EPIC-002 from Entry Amigos to Ready for PI after effort estimate, dependency, architecture, technical, and QA readiness cleanup. |
 | 2026-05-25 | Marked EPIC-002 as dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline. |
 | 2026-05-25 | Estimated EPIC-002 at 52 story points and moved it from QA & Tech Details to Entry Amigos. |
+| 2026-05-25 | Developer moved EPIC-002 from Ready for PI to Development and started AI quality implementation. |
 | 2026-05-25 | Added EPIC-002 Technical Lead implementation plan and resolved technical handoff questions. |
 | 2026-05-25 | Added EPIC-002 QA strategy, test cases, and QA readiness summary. |
 | 2026-05-25 | Moved EPIC-002 from UX & Tech Design to QA & Tech Details after BA, UX, and architecture handoff artifacts were linked. |

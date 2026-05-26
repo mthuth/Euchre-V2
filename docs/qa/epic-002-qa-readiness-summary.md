@@ -11,7 +11,7 @@
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Ready for PI
+- Epic status: Development
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 - QA strategy link: [EPIC-002 QA Strategy](epic-002-qa-strategy.md)
 - Test cases link: [EPIC-002 Test Cases](epic-002-test-cases.md)
@@ -21,7 +21,7 @@
 
 ## Readiness Context
 
-This summary evaluates EPIC-002 readiness for `Ready for PI` from a QA planning perspective. It does not represent QA execution evidence because implementation, benchmark harness execution, and automated test runs are not yet available. It summarizes whether QA coverage is sufficiently defined for PI planning and development pickup.
+This summary evaluated EPIC-002 readiness for `Ready for PI` from a QA planning perspective. EPIC-002 is now in `Development`; this summary does not represent QA execution evidence because implementation, benchmark harness execution, and automated test runs are in progress.
 
 ## Coverage Summary
 
@@ -119,28 +119,29 @@ Conceptual QA data definitions are accepted for EPIC-002 development pickup. Exa
 
 ## Defects Or Blockers
 
-No defects have been created because EPIC-002 has not entered implementation or executable QA yet.
+No defects have been created during EPIC-002 development verification.
 
-Future QA evidence to collect during development and QA Testing:
+Development evidence now available for QA review:
 
 - Executable implementation evidence from the completed EPIC-002 AI quality flow.
 - Benchmark harness execution evidence, including the 5,000-game benchmark and fixed-seed regression guardrail.
-- Automated test execution evidence for deterministic tie-break behavior, AI compute-time measurement, feedback persistence, and retention/export/reset behavior.
+- Automated test execution evidence for AI metadata, scenario catalog coverage, benchmark report generation, feedback persistence, and retention/export/reset behavior.
 
-These items are not blockers to moving EPIC-002 from Entry Amigos to Ready for PI or to development pickup. They are required before claiming EPIC-002 QA Testing has passed or moving the epic to Exit Amigos.
+These items are captured in the EPIC-002 development summary and benchmark reports. Formal QA Testing and Exit Amigos still require QA review and acceptance of that evidence.
 
 ## QA Recommendation
 
-Recommendation: Ready for PI from a QA planning perspective.
+Recommendation: Development evidence ready for QA and Technical Lead review.
 
-EPIC-002 now has documented QA strategy, test cases, coverage matrix, test data needs, automation candidates, regression candidates, end-to-end candidates, and risk ownership sufficient for Ready for PI and development pickup.
+EPIC-002 now has documented QA strategy, test cases, coverage matrix, implementation evidence, benchmark output, automated test evidence, and end-to-end smoke evidence sufficient for review pickup.
 
-The epic should not be treated as ready for QA Testing completion or Exit Amigos until implementation exists, benchmark evidence is generated, automated and manual tests are executed, and pass/fail evidence is recorded.
+The epic should not be treated as ready for QA Testing completion or Exit Amigos until QA and Technical Lead review accepts the implementation and pass/fail evidence.
 
 ## Change Log
 
 | Version | Date | Source | Summary |
 | --- | --- | --- | --- |
+| 0.1.4 | 2026-05-26 | Developer | Updated readiness summary after EPIC-002 development evidence, benchmark reports, automated tests, and smoke verification were completed locally. |
 | 0.1.3 | 2026-05-25 | QA / Test Engineer | Reworded future QA evidence section and recommendation so missing implementation evidence does not read as a Ready for PI blocker. |
 | 0.1.2 | 2026-05-25 | QA / Test Engineer | Marked implementation-dependent QA data definitions as accepted for development pickup, with exact seeds and fixtures created during implementation. |
 | 0.1.1 | 2026-05-25 | Technical Lead decision | Updated QA readiness after TL resolved tie-break, response-time, and feedback persistence decisions. |

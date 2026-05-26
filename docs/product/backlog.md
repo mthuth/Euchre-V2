@@ -13,7 +13,7 @@
 | ID | Type | Title | Priority | Effort | Status | Business Value | User / Stakeholder | Dependencies |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | EPIC-001 | Epic | Solo/Local Playable Euchre MVP | P1 | 48 pts | Development | Establish the core playable local product before real online multiplayer. | Solo players, Product Owner, testers | None currently identified |
-| EPIC-002 | Epic | Solo AI Player Quality | P1 | 52 pts | Ready for PI | Makes solo/local AI play more enjoyable with a tunable rules-based AI engine, one standard difficulty level, lightweight composite simulation benchmarks, a bidding-first scenario catalog, high-detail rule-referenced explanations, and free-text player feedback. | Solo players, Product Owner, testers | Dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline; simulation benchmark harness |
+| EPIC-002 | Epic | Solo AI Player Quality | P1 | 52 pts | Development | Makes solo/local AI play more enjoyable with a tunable rules-based AI engine, one standard difficulty level, lightweight composite simulation benchmarks, a bidding-first scenario catalog, high-detail rule-referenced explanations, and free-text player feedback. | Solo players, Product Owner, testers | Dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline; simulation benchmark harness |
 | EPIC-003 | Epic | Player Records and Ranking | P1 | TBD | Backlog | Gives account-holding players a private-by-default way to return and improve using approved record stats, email-based identity, and cloud-persisted, all-time Elo-based human rankings. | Competitive players | Email account model, cloud persistence, privacy settings |
 | EPIC-004 | Epic | House Rule Configuration | P1 | TBD | Backlog | Supports familiar local variants. | Casual players | PO-confirmed house-rule list |
 | EPIC-005 | Epic | Multiplayer Table Experience | P1 | TBD | Backlog | Enables online play with friends or groups. | Multiplayer groups | Real-time architecture, table model |
@@ -30,11 +30,11 @@
 | STORY-006 | User Story | Create and Join Online Table | P1 | Future | Backlog | Enables future online multiplayer sessions through invite links and lobby browsing. | Full and small groups | EPIC-005, table/session design |
 | STORY-007 | User Story | Handle Player Disconnect | P2 | Future | Backlog | Protects game continuity. | Multiplayer groups | Disconnect policy |
 | STORY-008 | User Story | Access Euchre Help When Needed | P3 | Future | Future / EPIC-007 | Lets newer players get rule and action guidance without slowing experienced players. | New Euchre players, casual players | EPIC-007 |
-| STORY-009 | User Story | Tune Solo AI Heuristic Decisions | P1 | TBD | Backlog | Makes solo/local AI decisions more credible while preserving legal gameplay. | Solo players, Product Owner, testers | EPIC-002, EPIC-001 game rules engine |
-| STORY-010 | User Story | Run AI Simulation Benchmark | P1 | TBD | Backlog | Gives Product Owner and QA repeatable evidence that AI improved. | Product Owner, QA, Technical Lead | EPIC-002, simulation benchmark harness |
-| STORY-011 | User Story | Build Initial AI Scenario Catalog | P1 | TBD | Backlog | Covers important bidding and trump-selection decisions with targeted tests. | Product Owner, QA, Technical Lead | EPIC-002, game-state fixture support |
-| STORY-012 | User Story | Explain AI Decisions | P1 | TBD | Backlog | Lets players and reviewers understand why AI decisions happened. | Solo players, testers | EPIC-002, AI decision result data |
-| STORY-013 | User Story | Capture AI Decision Feedback | P2 | TBD | Backlog | Lets players flag AI decisions for later review and tuning. | Solo players, Product Owner, testers | EPIC-002, AI decision detail view |
+| STORY-009 | User Story | Tune Solo AI Heuristic Decisions | P1 | Included in EPIC-002 | Development | Makes solo/local AI decisions more credible while preserving legal gameplay. | Solo players, Product Owner, testers | EPIC-002, EPIC-001 game rules engine |
+| STORY-010 | User Story | Run AI Simulation Benchmark | P1 | Included in EPIC-002 | Development | Gives Product Owner and QA repeatable evidence that AI improved. | Product Owner, QA, Technical Lead | EPIC-002, simulation benchmark harness |
+| STORY-011 | User Story | Build Initial AI Scenario Catalog | P1 | Included in EPIC-002 | Development | Covers important bidding and trump-selection decisions with targeted tests. | Product Owner, QA, Technical Lead | EPIC-002, game-state fixture support |
+| STORY-012 | User Story | Explain AI Decisions | P1 | Included in EPIC-002 | Development | Lets players and reviewers understand why AI decisions happened. | Solo players, testers | EPIC-002, AI decision result data |
+| STORY-013 | User Story | Capture AI Decision Feedback | P2 | Included in EPIC-002 | Development | Lets players flag AI decisions for later review and tuning. | Solo players, Product Owner, testers | EPIC-002, AI decision detail view |
 
 ## Initial Story Drafts
 

@@ -11,7 +11,7 @@
 ## Epic
 
 - Epic ID: EPIC-002
-- Epic status: Ready for PI
+- Epic status: Development
 - Epic link: [Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
 
 ## Architecture Summary

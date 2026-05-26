@@ -11,7 +11,7 @@
 ## Epic Link
 
 - Epic: [EPIC-002: Solo AI Player Quality](../product/epics.md#epic-002-solo-ai-player-quality)
-- Epic status: Ready for PI
+- Epic status: Development
 - Priority: P1
 - Effort: 52 story points
 
@@ -204,12 +204,13 @@ None currently identified for Technical Lead handoff.
 
 ## Readiness Assessment
 
-EPIC-002 is technically ready for Ready for PI and downstream engineering planning. The highest priority implementation dependency is stable AI contracts, followed by deterministic heuristic scoring, scenario fixtures, and benchmark reporting.
+EPIC-002 is now in Development. The highest priority implementation dependency is stable AI contracts, followed by deterministic heuristic scoring, scenario fixtures, and benchmark reporting.
 
 ## Change History
 
 | Date | Change |
 | --- | --- |
+| 2026-05-25 | Developer moved EPIC-002 to Development and started AI contract, explanation, and scenario work. |
 | 2026-05-25 | Updated EPIC-002 technical readiness to Ready for PI after Product Owner decision. |
 | 2026-05-25 | Marked EPIC-002 as dependent on EPIC-001 playable baseline, game rules engine, and MVP AI baseline. |
 | 2026-05-25 | Estimated EPIC-002 engineering task breakdown at 52 story points and updated technical readiness for Entry Amigos. |

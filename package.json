@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "npm run dev -w @euchre/web",
     "build": "tsc -b && npm run build -w @euchre/web",
+    "benchmark:epic-002": "node scripts/run_epic_002_benchmark.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "typecheck": "tsc -b"
@@ -21,6 +22,7 @@
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "@vitejs/plugin-react": "^4.5.0",
+    "esbuild": "^0.28.0",
     "jsdom": "^26.1.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
