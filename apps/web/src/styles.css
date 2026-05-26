@@ -1,0 +1,211 @@
+:root {
+  color: #17201a;
+  background: #f7f6f1;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 18px;
+  color: white;
+  background: #1f6f50;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-shell,
+.game-shell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.app-shell {
+  display: grid;
+  place-items: center;
+}
+
+.setup-panel {
+  width: min(620px, 100%);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #8b3d22;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 4vw, 4rem);
+}
+
+.table-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.table-header dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(96px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.table-header div {
+  min-width: 0;
+}
+
+dt {
+  color: #5c665d;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 2px 0 0;
+  font-weight: 800;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.seat-card {
+  min-height: 150px;
+  border: 1px solid #cfd8d0;
+  border-radius: 8px;
+  padding: 16px;
+  background: #ffffff;
+}
+
+.seat-card.active {
+  border-color: #1f6f50;
+  box-shadow: 0 0 0 3px rgba(31, 111, 80, 0.14);
+}
+
+.seat-card span,
+.seat-card small {
+  color: #5c665d;
+  font-weight: 700;
+}
+
+.seat-card h2 {
+  margin: 10px 0 8px;
+  font-size: 1.25rem;
+}
+
+.seat-card strong {
+  display: block;
+  margin-top: 10px;
+  color: #8b3d22;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.table-state,
+.human-panel,
+.hand-panel {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  border-top: 1px solid #cfd8d0;
+  padding-top: 20px;
+}
+
+.table-state {
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+}
+
+.table-state dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(96px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.table-state h2,
+.human-panel h2,
+.hand-panel h2 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.action-list,
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.playing-card {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid #cfd8d0;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: #ffffff;
+  font-weight: 800;
+}
+
+.status-strip {
+  margin-top: 24px;
+  border-left: 4px solid #8b3d22;
+  padding: 14px 16px;
+  background: #fff7ed;
+}
+
+.status-strip p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .app-shell,
+  .game-shell {
+    padding: 20px;
+  }
+
+  .table-header {
+    display: block;
+  }
+
+  .table-header dl {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 18px;
+  }
+
+  .seat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-state,
+  .table-state dl {
+    grid-template-columns: 1fr;
+  }
+}
